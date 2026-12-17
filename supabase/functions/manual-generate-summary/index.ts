@@ -1,7 +1,7 @@
 // manual-generate-summary: sama kuin generate-summary mutta käyttäjän JWT:llä
 // Käytetään "Generoi nyt" -napissa asetuksissa
 
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { createClient } from 'npm:@supabase/supabase-js@2.106.1'
 import { refreshAccessToken } from '../_shared/google.ts'
 import { decryptToken } from '../_shared/crypto.ts'
 import { fetchActiveSystemPrompt, fetchFewShotExamples, buildUserPrompt, buildWeatherBlock, buildPollenBlock, buildTodoistBlock, parseSummaryResponse } from '../_shared/prompts.ts'
@@ -14,7 +14,7 @@ import { fetchWeather } from '../_shared/connectors/weather.ts'
 import { fetchPollenForDate } from '../_shared/connectors/pollen.ts'
 import { fetchTodoistTasks } from '../_shared/connectors/todoist.ts'
 import { sendPushNotification } from '../_shared/push.ts'
-import { formatInTimeZone } from 'https://esm.sh/date-fns-tz@3'
+import { formatInTimeZone } from 'npm:date-fns-tz@3.2.0'
 
 const supabaseUrl = Deno.env.get('SUPABASE_URL')!
 const anonKey = Deno.env.get('SUPABASE_ANON_KEY')!

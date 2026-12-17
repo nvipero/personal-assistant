@@ -1,46 +1,33 @@
-# CLAUDE.md — Personal Assistant
+# Project entry point for agent sessions
 
-Henkilökohtainen assistentti-PWA. Aamuisin generoitu LLM-yhteenveto (sähköposti, kalenteri, tehtävät, sää, siitepöly) toimitettuna push-ilmoituksena.
+This repository is built with the agent factory. GitHub is the source of truth:
+stories are issues, specs are Markdown files in `specs/`, and work happens in pull requests.
 
-## Dokumentaatio
+## Where things are
 
-`docs/`-kansio sisältää kolme ylläpidettävää dokumenttia:
-
-- `docs/architecture.md` — järjestelmän nykytila: mitä on toteutettu ja miksi rakenne on sellainen kuin on
-- `docs/backlog.md` — tietoisesti ulos-scopatut asiat ja perustelut
-- `docs/nykytila-kartoitus.md` — toteutustilanne feature-tasolla
-
-**Päivitä aina** kun teet muutoksia jotka muuttavat jotain seuraavista:
-- arkkitehtuuri tai tekninen pino
-- uusi connector tai tietolähde
-- tietomallin muutos (uusi taulu tai merkittävä sarakemuutos)
-- uusi tai poistuva Edge Function
-- scopeen tai designperiaatteisiin vaikuttava päätös
-
-Pienet bugikorjaukset (kuten aikavyöhykebugi) eivät yleensä vaadi päivitystä ellei korjaus paljasta rakenteellisen ongelman.
-
-## Tekninen pino
-
-| Kerros | Valinta |
+| Path | Owner |
 |---|---|
-| Frontend | React + TypeScript + Vite, Tailwind, shadcn/ui, TanStack Query |
-| Hosting | Cloudflare Pages |
-| Backend | Supabase: Postgres + Edge Functions (Deno) + Auth + pg_cron |
-| LLM | Anthropic Claude — oletus Haiku 4.5, vaihdettavissa (Sonnet 4.6 / Sonnet 5) asetuksista |
-| Push | Web Push (VAPID) |
+| `docs/product-context.md`, `docs/glossary.md`, `docs/research/` | researcher |
+| `specs/` | spec writer |
+| `tests/acceptance/` (its own npm package) | test writer |
+| `src/`, `public/`, `tests/unit/`, and the project's root files (`package.json`, lockfile, `tsconfig*.json`, Vite and lint configuration, `index.html`, `deno.json`) | implementer |
+| the paths of the database and API components in `.factory/config.yaml` (`components`), and the files their host names in `.github/scripts/hosts/` | implementer |
+| `.gitignore`, dot files outside the component paths, and `supabase/supabase.lock` | owner |
 
-## Deploy
+## Read-only for agents
 
-```bash
-# Edge Function deploy
-pnpm dlx supabase functions deploy <function-name>
+`.factory/`, `.claude/`, `.github/`, `.devcontainer/` and this file are mounted read-only
+from the owner's clone of `main`. Changes to them go through the factory repository,
+never through this project. Do not try to work around this.
 
-# Frontend (tapahtuu automaattisesti Cloudflare Pages -commitissa)
-```
+## Naming
 
-## Tärkeät periaatteet (älä riko näitä)
+- Commits follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/): `type(scope): description`, with the types `feat`, `fix`, `docs`, `chore`, `test`, `refactor`.
+- Branches follow [Conventional Branch 1.1.0](https://conventionalbranch.org/): `<type>/<description>` in lowercase letters, digits and hyphens.
+- Story branches: `feat/issue-<n>-<slug>` for a user story, `fix/issue-<n>-<slug>` for a bug, `chore/issue-<n>-<slug>` for a chore.
 
-- **Jokainen connector on irrotettavissa** — yksittäisen tietolähteen virhe ei saa kaataa koko yhteenvedon generointia
-- **Päivämäärät aina käyttäjän aikavyöhykkeessä** — käytä `formatInTimeZone` date-fns-tz:stä, ei UTC-pohjaisia muodostuksia
-- **Budjettiraja 10 €/kk** — ei turhia API-kutsuja, ei kalliita malleja ilman hyvää syytä
-- **Tietokantapohjainen konfiguraatio** — promptit ja asetukset kantaan, ei koodiin
+## Rules
+
+- Never merge a pull request. The human merges.
+- Never push to `main`. Work on a branch and open a pull request.
+- Text for humans is short enough to read, and a question carries only the question. A pull request description or Markdown document longer than about 15 lines, or with more than two sections, starts with a TL;DR as a quote block (`> **TL;DR:** ...`); shorter ones, messages and issue comments do not need one.

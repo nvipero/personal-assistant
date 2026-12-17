@@ -30,5 +30,5 @@
     "noImplicitReturns": true,
     "exactOptionalPropertyTypes": false
   },
-  "include": ["src"]
+  "include": ["src", "tests/unit"]
 }

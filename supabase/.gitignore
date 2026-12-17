@@ -6,3 +6,6 @@
 .env.keys
 .env.local
 .env.*.local
+
+# Factory: no env file under supabase/ is committed
+.env*

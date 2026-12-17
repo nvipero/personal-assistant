@@ -1,4 +1,4 @@
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { createClient } from 'npm:@supabase/supabase-js@2.106.1'
 import { encryptToken } from '../_shared/crypto.ts'
 
 const supabaseUrl = Deno.env.get('SUPABASE_URL')!

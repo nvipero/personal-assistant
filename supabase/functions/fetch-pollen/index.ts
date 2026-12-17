@@ -1,4 +1,4 @@
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { createClient } from 'npm:@supabase/supabase-js@2.106.1'
 import { parseBulletin } from './parser.ts'
 
 const POLLEN_URL = 'https://siirto.siitepoly.fi/media/sptied.txt'

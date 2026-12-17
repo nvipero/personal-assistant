@@ -1,4 +1,4 @@
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
+import { createClient } from 'npm:@supabase/supabase-js@2.106.1'
 import { exchangeCodeForTokens, getUserInfo } from '../_shared/google.ts'
 import { encryptToken } from '../_shared/crypto.ts'
 
