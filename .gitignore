@@ -38,3 +38,12 @@ supabase/.temp/
 # Claude Code — paikalliset asetukset
 .claude/settings.local.json
 .claude/worktrees/
+
+# Factory template (agentic-sdlc)
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+.env.*
+!.env*.example

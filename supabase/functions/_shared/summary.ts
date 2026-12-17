@@ -5,8 +5,8 @@
 // Jaettu generate-summary- ja manual-generate-summary-funktioiden kesken, jottei
 // logiikkaa tarvitse duplikoida. Ei koske connectoreihin.
 
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
-import { formatInTimeZone } from 'https://esm.sh/date-fns-tz@3'
+import { createClient } from 'npm:@supabase/supabase-js@2.106.1'
+import { formatInTimeZone } from 'npm:date-fns-tz@3.2.0'
 import {
   requestSummary,
   resolveModel,

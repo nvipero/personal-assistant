@@ -1,4 +1,4 @@
-import { formatInTimeZone } from 'https://esm.sh/date-fns-tz@3'
+import { formatInTimeZone } from 'npm:date-fns-tz@3.2.0'
 import { describeSymbol } from './weatherSymbols.ts'
 
 export type WeatherForecast = {

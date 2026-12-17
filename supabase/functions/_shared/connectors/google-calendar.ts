@@ -1,6 +1,6 @@
 import { getCalendarList, getCalendarEvents } from '../google.ts'
 import type { Connector, ConnectorContext, ConnectorOutput, ConnectorItem } from '../types.ts'
-import { formatInTimeZone } from 'https://esm.sh/date-fns-tz@3'
+import { formatInTimeZone } from 'npm:date-fns-tz@3.2.0'
 
 function formatEventTime(dateTimeStr: string | undefined, dateStr: string | undefined, timezone: string): string {
   if (dateTimeStr) {
